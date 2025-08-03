@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sorte Total de Milhões</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #f9d423, #ff4e50);
+      color: #000;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #fff;
+      font-size: 2.5em;
+      text-shadow: 2px 2px 4px #000;
+    }
+    .box {
+      background: #fff;
+      border-radius: 10px;
+      padding: 30px;
+      margin: 20px auto;
+      max-width: 400px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+    input[type="number"] {
+      padding: 10px;
+      font-size: 18px;
+      width: 80%;
+      margin-bottom: 15px;
+    }
+    button {
+      background-color: #28a745;
+      color: white;
+      padding: 15px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #218838;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .footer {
+      margin-top: 40px;
+      font-size: 14px;
+      color: #fff;
+    }
+    a.whatsapp {
+      display: inline-block;
+      margin-top: 15px;
+      background: #25d366;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Sorte Total de Milhões 💸</h1>
+  <div class="box">
+    <p><strong>Escolhe um número de 1 a 150</strong></p>
+    <input type="number" id="userNumber" min="1" max="150" placeholder="Digite seu número">
+    <br>
+    <button onclick="sortear()">Raspar Agora</button>
+    <div class="result" id="resultado"></div>
+  </div>
+
+  <div class="box">
+    <p><strong>📲 Envia 500 Kz ou mais via Multicaixa Express para:</strong></p>
+    <p style="font-size: 18px; color: #d00;"><strong>929 704 642</strong></p>
+    <p>Após o pagamento, envia o comprovativo para o WhatsApp abaixo:</p>
+    <a class="whatsapp" href="https://wa.me/244974338383" target="_blank">📩 Enviar comprovativo no WhatsApp</a>
+  </div>
+
+  <div class="footer">
+    &copy; 2025 Sorte Total de Milhões. Boa sorte!
+  </div>
+
+  <script>
+    function sortear() {
+      const userNum = parseInt(document.getElementById("userNumber").value);
+      const resultado = document.getElementById("resultado");
+
+      if (!userNum || userNum < 1 || userNum > 150) {
+        resultado.innerHTML = "⚠️ Por favor, insira um número válido entre 1 e 150.";
+        return;
+      }
+
+      const numeroSorteado = Math.floor(Math.random() * 150) + 1;
+
+      if (userNum === numeroSorteado) {
+        resultado.innerHTML = `🎉 Parabéns! O número sorteado foi ${numeroSorteado}. Você GANHOU! 🤑`;
+      } else {
+        resultado.innerHTML = `😢 Que pena! O número sorteado foi ${numeroSorteado}. Tente novamente.`;
+      }
+    }
+  </script>
+</body>
+</html>
